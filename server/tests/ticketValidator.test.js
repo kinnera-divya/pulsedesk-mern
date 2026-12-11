@@ -94,6 +94,15 @@ describe('ticketValidator', () => {
         assignee: 'Priya Nair',
       });
     });
+
+    it('rejects invalid status', () => {
+      const { errors } = validateUpdateTicket({ status: 'archived' });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].field).toBe('status');
+      expect(errors[0].message).toBe(
+        'Status must be one of: open, investigating, resolved, closed.'
+      );
+    });
   });
 
   describe('validateAddNote', () => {
